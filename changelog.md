@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2027-01-01)
+
+First public release.
 
 ### Added
 - Bring your own model: `llm.py` routes every model call through one function. Set `LLM_PROVIDER` to `anthropic` (default) or `openai_compatible` (OpenAI, Gemini, OpenRouter, Groq, Ollama, and others). Model names live in `.env` as `MODEL_SMART` and `MODEL_FAST`. See `.env.example`.
