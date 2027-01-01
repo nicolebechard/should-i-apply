@@ -1,0 +1,14 @@
+# Personal data: never commit
+profile/
+outputs/
+.env
+.env*
+!.env.example
+
+# Local tooling
+venv/
+.venv/
+.claude/
+__pycache__/
+*.pyc
+.DS_Store

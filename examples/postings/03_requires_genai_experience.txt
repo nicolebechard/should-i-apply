@@ -1,0 +1,25 @@
+Senior Lifecycle Marketing Manager, AI Personalization
+Tidewick | Denver, CO (Hybrid, 2 days a week in office)
+
+Tidewick is a home energy app that helps households cut their utility bills. We're growing fast and rebuilding how we talk to our 400,000 members.
+
+The opportunity
+We are moving our lifecycle program from static journeys to AI-driven personalization. You will lead that shift: building generative AI content workflows, testing model-written messages against human-written ones, and setting the guardrails for brand voice and accuracy.
+
+What you'll do
+- Own lifecycle strategy across email, push, and in-app for all members
+- Build and operate generative AI workflows for message creation and personalization
+- Design experiments that compare AI-personalized journeys against control groups
+- Partner with Data Science on propensity models and send-time optimization
+
+Required qualifications
+- 7+ years in lifecycle or CRM marketing
+- Hands-on experience building or operating generative AI or LLM-based marketing workflows in production (required)
+- Experience running a high-volume experimentation program
+- Strong SQL skills
+
+Nice to have
+- Experience in consumer energy, utilities, or climate-focused companies
+
+Application
+Apply on Workday (account creation required). Please include a cover letter describing a generative AI workflow you have built and the results it produced. Applications without a cover letter will not be reviewed.
