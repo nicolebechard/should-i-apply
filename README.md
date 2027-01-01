@@ -4,11 +4,11 @@ Find out whether a job posting is worth your time before you spend an hour apply
 
 `should-i-apply` checks a posting against your own dealbreakers, flags the judgment calls, writes a short fit assessment you could build a cover letter from, and estimates how long the application will take. You bring your own resume, your own criteria, and your own AI model.
 
-![The five-step evaluation funnel](docs/funnel.png)
+![The five-step evaluation funnel](docs/funnel-diagram-public.png)
 
 ## Why I built this
 
-I built this during my own job search. Too many postings turned out to be impossible only after I had read them closely: "remote" roles that only hire in a handful of countries, "hybrid" roles in cities I could not commute to, requirements buried halfway down the page. This tool does that close reading for me and tells me why, so I spend my time on applications that have a real chance.
+I built this during my own job search because I was losing up to two hours a day evaluating roles. The slow part was never reading the posting. It was the judgment around each one: is the location actually compatible or is that buried three paragraphs down, how would a recruiter read my non-obvious background against this specific role, and how much work would the application really take before I committed to it. This tool does that close reading for me and tells me why, so I spend my time on applications that have a real chance.
 
 ## What you get
 
@@ -17,7 +17,7 @@ For each posting, an HTML report with:
 - **A verdict:** GO, JUDGMENT CALL, or NO-GO, with the reason and the rule that triggered it
 - **A fit assessment:** your 2 to 3 strongest matches for this role and the 1 to 2 gaps a recruiter would notice first
 - **An effort estimate:** LOW, MEDIUM or HIGH, based on cover letters, custom questions and application platform
-- **A company summary** (optional, via Perplexity)
+- **A company summary** (optional): what the company does, its stage, recent news, and the team this role sits in, with source links. Needs a separate Perplexity key: see [Optional: company research](#optional-company-research)
 
 Every NO-GO and JUDGMENT CALL is also logged to a CSV, so you can see patterns in your search over time.
 
@@ -40,6 +40,7 @@ cp -r examples/sample_profile profile
 
 # 4. Add your API key
 cp .env.example .env              # then open .env and fill in one provider block
+                                  # (optional: add PERPLEXITY_API_KEY for company research)
 
 # 5. Run a sample posting
 python assess.py --file examples/postings/01_remote_with_state_list.txt
@@ -89,9 +90,27 @@ The tool uses two models: a **smart** one for the judgment calls and a **fast**,
 
 Other providers with an OpenAI-compatible API usually work with the same settings. After switching, run the four sample postings and compare with `examples/postings/EXPECTED.md`.
 
+## Optional: company research
+
+For postings that pass the dealbreaker check, the report can include a short summary of the company, framed around the role: what it does, its stage, recent news, and anything public about the team, with links to the sources.
+
+This step uses [Perplexity](https://www.perplexity.ai), separately from the model you chose above, for three reasons:
+
+- **Current information.** A model's built-in knowledge stops at its training date, so it can miss recent funding, layoffs or reorganizations. Perplexity searches the web for every answer.
+- **Works with any provider.** Each model provider offers web search differently through its API, and some (like local Ollama models) have none. One separate search step keeps the tool the same no matter which provider you use.
+- **Minimal data.** Perplexity only receives the company name and the role title, never your resume or criteria.
+
+To turn it on, get a key at [perplexity.ai/settings/api](https://www.perplexity.ai/settings/api) and add it to `.env`:
+
+```
+PERPLEXITY_API_KEY=your_key_here
+```
+
+Without a key, everything else works the same: the step is skipped and the report says so. It runs once per posting that passes the dealbreaker check, using Perplexity's `sonar` model, and Perplexity bills it separately from your model provider.
+
 ## Cost
 
-With the default Claude models, one posting costs roughly 1 to 3 cents: about 1 cent for a NO-GO, which stops early, and up to 3 cents for a full run. This is an estimate from token counts, not a measurement. Check your provider's usage page after your first few runs. Perplexity, if you use it, bills separately.
+With the default Claude models, one posting costs roughly 1 to 3 cents: about 1 cent for a NO-GO, which stops early, and up to 3 cents for a full run. This is an estimate from token counts, not a measurement. Check your provider's usage page after your first few runs. Company research through Perplexity, if you turn it on, is billed separately by Perplexity.
 
 ## Privacy
 

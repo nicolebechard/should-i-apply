@@ -6,7 +6,7 @@ It is built as a funnel. Cheap checks run first, and a posting that fails a deal
 
 ## The funnel at a glance
 
-![The five-step evaluation funnel](funnel.png)
+![The five-step evaluation funnel](funnel-diagram-public.png)
 
 The detailed flow, including which of your profile files each step reads:
 
